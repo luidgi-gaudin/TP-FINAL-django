@@ -1,0 +1,18 @@
+{% extends "idees/base.html" %}
+
+{% block titre %}{{ idee.titre }}{% endblock %}
+
+{% block contenu %}
+  <article>
+    <h1>{{ idee.titre }}</h1>
+    <p>{{ idee.description }}</p>
+    <p>Auteur : {{ idee.auteur.username }}</p>
+    <p>{% if idee.nombre_votes == 1 %}1 vote{% else %}{{ idee.nombre_votes }} votes{% endif %}</p>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'idees:voter' idee.id %}">
+        {% csrf_token %}
+        <button type="submit" name="voter">Voter</button>
+    </form>
+    {% endif %}
+  </article>
+{% endblock %}

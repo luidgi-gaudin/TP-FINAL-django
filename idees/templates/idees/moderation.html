@@ -1,0 +1,22 @@
+{% extends "idees/base.html" %}
+
+{% block titre %}Modération{% endblock %}
+
+{% block contenu %}
+  <h1>Modération</h1>
+  <ul>
+    {% for idee in idees %}
+      <li>
+        <h2><a href="{% url 'idees:detail' idee.pk %}">{{ idee.titre }}</a></h2>
+        <p>{{ idee.auteur.username }} · {{ idee.get_statut_display }} · {% if idee.nombre_votes == 1 %}1 vote{% else %}{{ idee.nombre_votes }} votes{% endif %}</p>
+        <form method="post" action="{% url 'idees:changer_statut' idee.pk %}">
+          {% csrf_token %}
+          <button type="submit" name="statut" value="retenue">Retenir</button>
+          <button type="submit" name="statut" value="ecartee">Écarter</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>Aucune idée pour le moment.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
